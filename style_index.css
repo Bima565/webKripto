@@ -1,0 +1,237 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+/* Latar belakang 3D */
+#bg3d {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; /* PENTING: di belakang semua elemen */
+    overflow: hidden;
+}
+
+/* Agar body transparan */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+    margin: 0;
+    overflow-x: hidden;
+    background: transparent; /* jangan pakai gradient */
+    color: #fff;
+    min-height: 100vh;
+
+    font-family: 'Poppins', sans-serif;
+}
+
+
+/* ===== NAVBAR ===== */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: 60px;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+}
+
+.logo {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #00ffff;
+  text-shadow: 0 0 8px #00ffff;
+  letter-spacing: 1px;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #ccc;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: #00ffff;
+  text-shadow: 0 0 6px #00ffff;
+}
+
+/* ===== MAIN CONTAINER ===== */
+.container {
+  width: 90%;
+  max-width: 700px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+  padding: 30px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  animation: fadeIn 1.2s ease-in-out;
+  margin: 100px auto 40px auto;
+}
+
+header h1 {
+  font-size: 2rem;
+  color: #00ffff;
+  text-shadow: 0 0 8px #00ffff;
+}
+
+.subtitle {
+  color: #aaa;
+  margin-top: 5px;
+  margin-bottom: 20px;
+}
+
+.intro p {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+.button-group {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+button {
+  background: linear-gradient(90deg, #00ffff, #0077ff);
+  border: none;
+  padding: 12px 25px;
+  border-radius: 30px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #000;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 10px #00ffff;
+}
+
+.hidden {
+  display: none;
+}
+
+#howToPlay {
+  text-align: left;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  padding: 15px;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+#howToPlay ul {
+  margin-top: 10px;
+  padding-left: 20px;
+}
+
+footer {
+  margin-top: 25px;
+  font-size: 0.9rem;
+  color: #888;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .nav-links {
+    gap: 15px;
+  }
+
+  .container {
+    padding: 20px;
+  }
+
+  button {
+    padding: 10px 20px;
+  }
+}
+
+/* ===== USER SECTION (LOGIN STATUS) ===== */
+.user-section {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.user-section .welcome {
+  color: #00ffff;
+  font-weight: 600;
+  text-shadow: 0 0 6px #00ffff;
+}
+
+.logout-btn,
+.login-btn,
+.signup-btn {
+  text-decoration: none;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: 0.3s;
+}
+
+.logout-btn {
+  background: linear-gradient(90deg, #ff4b2b, #ff416c);
+  color: #fff;
+}
+
+.login-btn {
+  background: linear-gradient(90deg, #00ffff, #0077ff);
+  color: #000;
+}
+
+.signup-btn {
+  background: rgba(0, 255, 255, 0.15);
+  border: 1px solid #00ffff;
+  color: #00ffff;
+}
+
+.logout-btn:hover,
+.login-btn:hover,
+.signup-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 8px #00ffff;
+}
+
+/* ===== BACKGROUND 3D ===== */
+#bg3d {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: hidden;
+}
+canvas {
+  display: block;
+}
